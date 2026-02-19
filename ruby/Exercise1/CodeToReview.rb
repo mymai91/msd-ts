@@ -1,11 +1,16 @@
 require 'date'
 
 module Review
+  # class People should use 2 spaces for indentation instead of 4
     class People
+    # Variable name @under_16 is confusing. It stores a Date and below it is calling when dob is nil, consider renaming it with another name. My suggestion is default_under_16_dob
+    # You declared @under_16 as an instance variable, so value will be frozen with DateTime.now when class is first loaded. Is it your intention?
+    # DateTime.now - (time * 365) is using many times, consider to create a method avoid code duplication.
     @under_16 = DateTime.now - (15 * 365)
 
     class << self
       def under_16
+        
         @under_16
       end
 
@@ -16,6 +21,7 @@ module Review
 
     def initialize(name, dob = nil)
       if dob.nil?
+        # Declared under_16 is private method and try to retrieve it with initialize method it is making code more complex.
         dob = self.class.send(:under_16)
       end
       @name = name
