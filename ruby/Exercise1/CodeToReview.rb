@@ -35,12 +35,15 @@ module Review
       @people = []
     end
 
-    # 1. GetPeoples => typo, should be GetPeople
+    # 1. GetPeoples => typo, should be get_people
     # GetPeoples
     # 2. Param i instead of j
     # @param j
     # 3. Return People Array should use @return Array<People> instead of @return Array<Object>
     # @return Array<Object>
+    # 4. The purpose of this method is append people to the list but function name is get_people.
+    # 5. Let's say, you get_people(5) but the peple add to the list, and it return the whole list, not just 5 pax. Can you double check if this is the expected behavior?
+
     def get_people(i)
       # j is defined in loop but not used, you can use _ 
       i.times do |j|
@@ -108,3 +111,4 @@ module Review
     end
   end
 end
+
