@@ -112,3 +112,22 @@ module Review
   end
 end
 
+# REFLECTION
+
+## I. Code smell base on priority
+
+# 1. Create bug in get_married:
+# * p.name.length + last_name will create a bug. Error thrown: String can't be coerced into Integer.
+# * In condition (p.name.length + last_name).length > 255, missing return statement => truncate name will won't work.
+# 2. Not follow DRY (Don't Repeat Yourself) principle: 
+# * DateTime.now - (time_range * 365) is using many times, consider to create a method avoid code duplication.
+# * p.name + " " + last_name is using twice in get_married method, consider to create a variable to store full name.
+# 3. get_bobs is defined in class BirthingUnit as a private method but it is not used anywhere in the class.
+# 4. under_16 is defined in People as private method but it is called in the initialize method using send.
+
+## II. QUESTIONS
+# Can you clarify your intention regarding @under_16? Is there any reason for using .send to call private method?
+# Is there any reason to use * 356 instead of 365 when using DateTime.now - (rand(18..85) * 356)?
+# Why are you combining the length of the name (a integer) with the last_name (a string) and then comparing the result to 255?
+# `get_bobs` is private but never called in BirthingUnit — Are you using it elsewhere via send or in another way? Can you double check?
+# Why does last_name include "test", is this meant for test env or dev env? 
