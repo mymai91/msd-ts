@@ -5,12 +5,11 @@ module Review
     class People
     # Variable name @under_16 is confusing. It stores a Date and below it is calling when dob is nil, consider renaming it with another name. My suggestion is default_under_16_dob
     # You declared @under_16 as an instance variable, so value will be frozen with DateTime.now when class is first loaded. Is it your intention?
-    # DateTime.now - (time * 365) is using many times, consider to create a method avoid code duplication.
+    # DateTime.now - (time_range * 365) is using many times, consider to create a method avoid code duplication.
     @under_16 = DateTime.now - (15 * 365)
 
     class << self
       def under_16
-        
         @under_16
       end
 
@@ -29,19 +28,27 @@ module Review
     end
   end
 
+  # Class name is BirthingUnit but there is no method relate to birth
   class BirthingUnit
     # MaxItemsToRetrieve
     def initialize
       @people = []
     end
 
+    # 1. GetPeoples => typo, should be GetPeople
     # GetPeoples
+    # 2. Param i instead of j
     # @param j
+    # 3. Return People Array should use @return Array<People> instead of @return Array<Object>
     # @return Array<Object>
     def get_people(i)
+      # j is defined in loop but not used, you can use _ 
       i.times do |j|
         begin
-          # Creates a dandon Name
+          # 1. You mean create random name instead of dandon name?
+          # Creates a random Name
+          # 2. Write the condition in short way
+          # name = rand(0..1) == 0 ? "Bob" : "Betty"
           name = ""
           if rand(0..1) == 0
             name = "Bob"
@@ -49,27 +56,51 @@ module Review
             name = "Betty"
           end
           # Adds new people to the list
+          # Is there any reason to use * 356 instead of 365
+          # DateTime.now - (time_range * 365) is using many times => create a method avoid code duplication.
           @people << People.new(name, DateTime.now - (rand(18..85) * 356))
         rescue => e
+          # Do we have a standard error code list? 
+          # If yes, we should follow it.
+          # If not, include the original error message for easier debugging.
           # Dont think this should ever happen
           raise "Something failed in user creation"
         end
       end
+      # The last line of method is return value, so you don't need to return @people
       @people
     end
 
+    # Private method should be defined at the end of class.
     private
 
+    # private method but it is not calling within in class? It might be redundant. Can you double check?
+    # get_bobs is not meaningful method name
     def get_bobs(older_than_30)
+      # 1. `older_than_30` is used as a boolean flag — is this the right approach? Did you forget to create a method to check if the person > 30 years old?
+      # 2. `DateTime.now - (30 * 365)` is duplicated across the module Review. You can create a method to avoid code duplication.
+      # 3. You are using 356 instead of 365, is there any reason for that?
       older_than_30 ? @people.select { |x| x.name == "Bob" && x.dob >= (DateTime.now - (30 * 356)) } : @people.select { |x| x.name == "Bob" }
     end
 
+    # Default of all the methods is public, don't need to declare it again.
     public
 
     def get_married(p, last_name)
+      # Is it for test env or dev env?
+      # If that the reason, you can check the env with ENV['ENVIRONMENT'] instead of check the last name
       return p.name if last_name.include?("test")
       
+      # 1. p.name.length + last_name will create a bug => String can't be coerced into Integer.
+      # length of name return an integer, last_name is a string. You can't add them together.
+      # 2. Define 255 as a constant to avoid overriding
+      # 3. I guess you want to to check the full name length should be less than 255, so you can create a method to return boolean for make code readable
       if (p.name.length + last_name).length > 255
+        # 1. you can write full_name = ("#{p.name} #{last_name}")[0, 255] don't need to use + 
+        # 2. p.name + " " + last_name is used twice in this method
+        # you can do full_name = "#{p.name} #{last_name}" then add condition to truncate if full name > 255
+        # 3. missing return here, or if you don't want return you need to add if else to make the last line of code is the return value.
+        # Otherwise it will always return p.name + " " + last_name even if the length > 255
         (p.name + " " + last_name)[0, 255]
       end
 
