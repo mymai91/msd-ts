@@ -70,7 +70,7 @@ module Review
           raise "Something failed in user creation"
         end
       end
-      # The last line of method is return value, so you don't need to return @people
+      
       @people
     end
 
