@@ -43,7 +43,7 @@ module Review
     # @return Array<Object>
     # 4. The purpose of this method is append people to the list but function name is get_people.
     # 5. Let's say, you get_people(5) but the peple add to the list, and it return the whole list, not just 5 pax. Can you double check if this is the expected behavior?
-
+    # 6. What if input is 0 or negative number, do you want to return existing list or raise error? 
     def get_people(i)
       # j is defined in loop but not used, you can use _ 
       i.times do |j|
@@ -77,8 +77,11 @@ module Review
     # Private method should be defined at the end of class.
     private
 
-    # private method but it is not calling within in class? It might be redundant. Can you double check?
-    # get_bobs is not meaningful method name
+    # 1. private method but it is not calling within in class? It might be redundant. Can you double check?
+    # 2. get_bobs is not meaningful method name
+    # 3. Write comment for input and output of method
+    # @param older_than_30 boolean
+    # @return Array<People>
     def get_bobs(older_than_30)
       # 1. `older_than_30` is used as a boolean flag — is this the right approach? Did you forget to create a method to check if the person > 30 years old?
       # 2. `DateTime.now - (30 * 365)` is duplicated across the module Review. You can create a method to avoid code duplication.
@@ -89,6 +92,11 @@ module Review
     # Default of all the methods is public, don't need to declare it again.
     public
 
+    # 1. Write comment for input and output of method
+    # @param p People object
+    # @param last_name String
+    # @return String
+    # 2. method name is get_married but the purpose of this method is return full name. Shall we rename it?
     def get_married(p, last_name)
       # Is it for test env or dev env?
       # If that the reason, you can check the env with ENV['ENVIRONMENT'] instead of check the last name
@@ -126,8 +134,17 @@ end
 # 4. under_16 is defined in People as private method but it is called in the initialize method using send.
 
 ## II. QUESTIONS
-# Can you clarify your intention regarding @under_16? Is there any reason for using .send to call private method?
-# Is there any reason to use * 356 instead of 365 when using DateTime.now - (rand(18..85) * 356)?
-# Why are you combining the length of the name (a integer) with the last_name (a string) and then comparing the result to 255?
-# `get_bobs` is private but never called in BirthingUnit — Are you using it elsewhere via send or in another way? Can you double check?
-# Why does last_name include "test", is this meant for test env or dev env? 
+# Review::People 
+# 1. Can you clarify your intention regarding @under_16? Is there any reason for using .send to call private method?
+# Review::BirthingUnit
+# get_people, get_bobs
+# 2. Is there any reason to use * 356 instead of 365 when using DateTime.now - (rand(18..85) * 356)?
+# get_married
+# 3. The purpose of get_married is return full name, but the method name is get_married, can you clarify if you want to return full name or get married?
+# 4. Why are you combining the length of the name (a integer) with the last_name (a string) and then comparing the result to 255?
+# 5. Why does last_name include "test", is this meant for test env or dev env? 
+# get_bobs 
+# 6. get_bobs is private but never called in BirthingUnit — Are you using it elsewhere via send or in another way? Can you double check?
+# get_people
+# 7. The method name is get_people but the purpose of this method is append people
+# 8. What if input is 0 or negative number, do you want to return existing list or raise error?
