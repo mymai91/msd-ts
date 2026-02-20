@@ -9,3 +9,8 @@ desc "Clean up temporary files"
 task :clean do
   rm_rf "tmp/*"
 end
+
+desc "Run Refactor tests"
+task :test do
+  sh "bundle exec rspec ./spec/review/people_spec.rb"
+end
