@@ -1,23 +1,22 @@
 module Review
   class People
-    @under_16 = DateTime.now - (15 * 365)
-
-    class << self
-      def under_16
-        @under_16
-      end
-
-      private :under_16
-    end
-
+    DEFAULT_AGE_YEARS = 15
+    DAYS_OF_YEAR = 365
+   
     attr_reader :name, :dob
 
     def initialize(name, dob = nil)
       if dob.nil?
-        dob = self.class.send(:under_16)
+        dob = default_under_16_dob
       end
       @name = name
       @dob = dob
+    end
+
+    private
+
+    def default_under_16_dob
+      DateTime.now - (DEFAULT_AGE_YEARS * DAYS_OF_YEAR)
     end
   end
 end
