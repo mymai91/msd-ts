@@ -1,3 +1,4 @@
+# Require should use with double quote
 require 'date'
 
 module Review
@@ -6,9 +7,11 @@ module Review
     # Variable name @under_16 is confusing. It stores a Date and below it is calling when dob is nil, consider renaming it with another name. My suggestion is default_under_16_dob
     # You declared @under_16 as an instance variable, so value will be frozen with DateTime.now when class is first loaded. Is it your intention?
     # DateTime.now - (time_range * 365) is using many times, consider to create a method avoid code duplication.
+    # Define variable name without number.
     @under_16 = DateTime.now - (15 * 365)
 
     class << self
+      # Define method name without number. My suggestion is rename under_sixteen_dob
       def under_16
         @under_16
       end
@@ -43,7 +46,8 @@ module Review
     # @return Array<Object>
     # 4. The purpose of this method is append people to the list but function name is get_people.
     # 5. Let's say, you get_people(5) but the peple add to the list, and it return the whole list, not just 5 pax. Can you double check if this is the expected behavior?
-
+    # 6. What if input is 0 or negative number, do you want to return existing list or raise error? 
+    # 7. Follow rubocops convention: Method parameter must be at least 3 characters long. So consider to rename i
     def get_people(i)
       # j is defined in loop but not used, you can use _ 
       i.times do |j|
@@ -70,25 +74,36 @@ module Review
           raise "Something failed in user creation"
         end
       end
-      # The last line of method is return value, so you don't need to return @people
+      
       @people
     end
 
     # Private method should be defined at the end of class.
     private
 
-    # private method but it is not calling within in class? It might be redundant. Can you double check?
-    # get_bobs is not meaningful method name
+    # 1. private method but it is not calling within in class? It might be redundant. Can you double check?
+    # 2. get_bobs is not meaningful method name
+    # 3. Write comment for input and output of method
+    # 4. define the parameter name without number, you can rename to older_than_thirty
+    # @param older_than_30 boolean
+    # @return Array<People>
     def get_bobs(older_than_30)
       # 1. `older_than_30` is used as a boolean flag — is this the right approach? Did you forget to create a method to check if the person > 30 years old?
       # 2. `DateTime.now - (30 * 365)` is duplicated across the module Review. You can create a method to avoid code duplication.
       # 3. You are using 356 instead of 365, is there any reason for that?
+      # 4. The line of code is too long, should split into multiple lines
       older_than_30 ? @people.select { |x| x.name == "Bob" && x.dob >= (DateTime.now - (30 * 356)) } : @people.select { |x| x.name == "Bob" }
     end
 
     # Default of all the methods is public, don't need to declare it again.
     public
 
+    # 1. Write comment for input and output of method
+    # @param p People object
+    # @param last_name String
+    # @return String
+    # 2. Method name is get_married but the purpose of this method is return full name. Shall we rename it?
+    # 3. Follow rubocops convention: Method parameter must be at least 3 characters long. So consider to rename p
     def get_married(p, last_name)
       # Is it for test env or dev env?
       # If that the reason, you can check the env with ENV['ENVIRONMENT'] instead of check the last name
@@ -124,10 +139,20 @@ end
 # * p.name + " " + last_name is using twice in get_married method, consider to create a variable to store full name.
 # 3. get_bobs is defined in class BirthingUnit as a private method but it is not used anywhere in the class.
 # 4. under_16 is defined in People as private method but it is called in the initialize method using send.
+# 5. Follow rubocops convention.
 
 ## II. QUESTIONS
-# Can you clarify your intention regarding @under_16? Is there any reason for using .send to call private method?
-# Is there any reason to use * 356 instead of 365 when using DateTime.now - (rand(18..85) * 356)?
-# Why are you combining the length of the name (a integer) with the last_name (a string) and then comparing the result to 255?
-# `get_bobs` is private but never called in BirthingUnit — Are you using it elsewhere via send or in another way? Can you double check?
-# Why does last_name include "test", is this meant for test env or dev env? 
+# Review::People 
+# 1. Can you clarify your intention regarding @under_16? Is there any reason for using .send to call private method?
+# Review::BirthingUnit
+# get_people, get_bobs
+# 2. Is there any reason to use * 356 instead of 365 when using DateTime.now - (rand(18..85) * 356)?
+# get_married
+# 3. The purpose of get_married is return full name, but the method name is get_married, can you clarify if you want to return full name or get married?
+# 4. Why are you combining the length of the name (a integer) with the last_name (a string) and then comparing the result to 255?
+# 5. Why does last_name include "test", is this meant for test env or dev env? 
+# get_bobs 
+# 6. get_bobs is private but never called in BirthingUnit — Are you using it elsewhere via send or in another way? Can you double check?
+# get_people
+# 7. The method name is get_people but the purpose of this method is append people
+# 8. What if input is 0 or negative number, do you want to return existing list or raise error?
