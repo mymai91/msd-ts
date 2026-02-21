@@ -1,4 +1,6 @@
-task :default => :run
+# frozen_string_literal: true
+
+task default: :run
 
 desc "Run the application"
 task :run do

@@ -1,3 +1,6 @@
+require:
+  - rubocop-rspec
+
 AllCops:
   TargetRubyVersion: 2.7
   NewCops: enable
@@ -14,7 +17,7 @@ Style/Documentation:
 
 Style/StringLiterals:
   Enabled: true
-  EnforcedStyle: single_quotes
+  EnforcedStyle: double_quotes
 
 Style/FrozenStringLiteralComment:
   Enabled: true
@@ -28,6 +31,9 @@ Style/TrailingCommaInHashLiteral:
 
 Style/HashSyntax:
   EnforcedStyle: ruby19
+
+Style/IfUnlessModifier:
+  Enabled: false
 
 # Layout
 
