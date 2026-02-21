@@ -91,7 +91,7 @@ RSpec.describe Review::BirthingUnit do
     end
   end
 
-  describe.skip "#get_bobs" do
+  describe "#get_bobs" do
     context "when older_than_30 is true" do
       it "returns people named Bob with age greater than 30" do
         birthing_unit = Review::BirthingUnit.new
@@ -126,11 +126,11 @@ RSpec.describe Review::BirthingUnit do
 
     context "when input is invalid" do
       it "raises ArgumentError for negative years input" do
-        expect { birthing_unit.send(:generate_random_dob, -5) }.to raise_error(ArgumentError, "years is invalid")
+        expect { birthing_unit.send(:generate_random_dob, -5) }.to raise_error(ArgumentError, "Years is invalid")
       end
 
       it "raises ArgumentError for non-numeric years input" do
-        expect { birthing_unit.send(:generate_random_dob, "twenty") }.to raise_error(ArgumentError, "years is invalid")
+        expect { birthing_unit.send(:generate_random_dob, "twenty") }.to raise_error(ArgumentError, "Years is invalid")
       end
     end
   end
