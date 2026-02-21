@@ -2,7 +2,6 @@ require "spec_helper"
 
 RSpec.describe Review::BirthingUnit do
   
-  DAYS_OF_YEAR = 365
   THIRTY_YEARS = 30
   FIRST_TIME_PEOPLE_COUNT = 1
   SECOND_TIME_PEOPLE_COUNT = 2
@@ -100,7 +99,7 @@ RSpec.describe Review::BirthingUnit do
         bobs_older_than_30 = birthing_unit.send(:get_bobs, true)
         bobs_older_than_30.each do |bob|
           expect(bob.name).to eq("Bob")
-          expect(bob.dob).to be <= (DateTime.now - (THIRTY_YEARS * DAYS_OF_YEAR))
+          expect(bob.dob).to be <= (DateTime.now - (THIRTY_YEARS * Helper::DAYS_OF_YEAR))
         end
       end
 

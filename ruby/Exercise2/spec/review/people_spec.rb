@@ -1,12 +1,11 @@
 require "spec_helper"
 
 RSpec.describe Review::People do
-  DAYS_OF_YEAR = 365
-  UNDER_16_DOB = DateTime.now - (15 * DAYS_OF_YEAR)
+  UNDER_16_DOB = DateTime.now - (15 * Helper::DAYS_OF_YEAR)
 
   describe "#initialize" do
     it "with name and dob" do
-      default_dob = DateTime.now - (10 * DAYS_OF_YEAR)
+      default_dob = DateTime.now - (10 * Helper::DAYS_OF_YEAR)
       user = Review::People.new("Jany", default_dob)
       expect(user.name).to eq("Jany")
       expect(user.dob.strftime("%Y-%m-%dT%H:%M:%S")).to eq(default_dob.strftime("%Y-%m-%dT%H:%M:%S"))
