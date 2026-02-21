@@ -3,6 +3,8 @@ require 'date'
 module Review
   class BirthingUnit
     DAYS_OF_YEAR = 365
+    MAX_NAME_LENGTH = 255
+
     attr_reader :people
 
     # @return Array<Object>
@@ -11,7 +13,7 @@ module Review
     end
 
     # get_people
-    # @param i
+    # @param i [Numeric]
     # @return Array<People>
     def get_people(i)
       if i < 1
@@ -29,6 +31,25 @@ module Review
       end
 
       @people
+    end
+
+    # get_married
+    # @param p [People]
+    # @param last_name [String]
+    # @return [String]
+    def get_married(p, last_name)
+
+      if last_name.include?("test")
+        return p.name
+      end
+
+      full_name = "#{p.name} #{last_name}"
+
+      if full_name.length > MAX_NAME_LENGTH 
+        full_name[0, MAX_NAME_LENGTH] 
+      else 
+        full_name
+      end
     end
 
     private

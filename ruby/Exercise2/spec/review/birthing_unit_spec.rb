@@ -59,7 +59,7 @@ RSpec.describe Review::BirthingUnit do
     end
   end
 
-  describe.skip "#get_married" do
+  describe "#get_married" do
 
     it "returns name if last name includes 'test'" do
       birthing_unit = Review::BirthingUnit.new
