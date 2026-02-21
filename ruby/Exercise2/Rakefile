@@ -1,4 +1,6 @@
-task :default => :run
+# frozen_string_literal: true
+
+task default: :run
 
 desc "Run the application"
 task :run do
@@ -8,4 +10,9 @@ end
 desc "Clean up temporary files"
 task :clean do
   rm_rf "tmp/*"
+end
+
+desc "Run Refactor tests"
+task :test do
+  sh "bundle exec rspec ./spec/review/people_spec.rb"
 end

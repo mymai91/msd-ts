@@ -1,5 +1,7 @@
 FROM mcr.microsoft.com/devcontainers/ruby:1-3.4-bullseye
 
+RUN rm -f /etc/apt/sources.list.d/yarn.list
+
 RUN apt-get update && apt-get install -y \
     git \
     sudo \
