@@ -1,6 +1,7 @@
 require "spec_helper"
 
 RSpec.describe Review::BirthingUnit do
+  
   DAYS_OF_YEAR = 365
   THIRTY_YEARS = 30
   FIRST_TIME_PEOPLE_COUNT = 1
@@ -112,25 +113,6 @@ RSpec.describe Review::BirthingUnit do
         bobs.each do |bob|
           expect(bob.name).to eq("Bob")
         end
-      end
-    end
-  end
-
-  describe "#generate_random_dob" do
-    let(:birthing_unit) { Review::BirthingUnit.new }
-    it "returns DateTime for valid years input" do
-      dob = birthing_unit.send(:generate_random_dob, 25)
-      expect(dob).to be_a(DateTime)
-      expect(dob).to be <= DateTime.now
-    end
-
-    context "when input is invalid" do
-      it "raises ArgumentError for negative years input" do
-        expect { birthing_unit.send(:generate_random_dob, -5) }.to raise_error(ArgumentError, "Years is invalid")
-      end
-
-      it "raises ArgumentError for non-numeric years input" do
-        expect { birthing_unit.send(:generate_random_dob, "twenty") }.to raise_error(ArgumentError, "Years is invalid")
       end
     end
   end

@@ -1,8 +1,11 @@
 require 'date'
+require_relative '../helpers/date_helper'
 
 module Review
+
   class BirthingUnit
-    DAYS_OF_YEAR = 365
+    include Helper
+    
     MAX_NAME_LENGTH = 255
 
     attr_reader :people
@@ -24,7 +27,7 @@ module Review
           name = rand(0..1) == 0 ? "Bob" : "Betty"
 
           # Adds new people to the list
-          @people << People.new(name, generate_random_dob(rand(18..85)))
+          @people << People.new(name, generate_date_based_on_age(rand(18..85)))
         rescue => e
           raise "Something failed in user creation: #{e.message}"
         end
@@ -54,17 +57,6 @@ module Review
 
     private
 
-    # @param years [Numeric]
-    # @return [DateTime]
-    # @raise [ArgumentError] if years is negative or not a number
-    def generate_random_dob(years)
-      if !years.is_a?(Numeric) || years < 0
-        raise ArgumentError, "Years is invalid"
-      end
-
-      DateTime.now - (years * DAYS_OF_YEAR)
-    end
-
     # get_bobs
     # @param older_than_30 [Boolean]
     # @return Array<People>
@@ -76,19 +68,6 @@ module Review
       else
         users
       end
-    end
-
-    # # @params dob [DateTime]
-    # # @params years [Numeric]
-    # # @return [Boolean]
-    def is_older_than?(dob, years)
-      dob <= under_years_dob(years)
-    end
-
-    # @params years [Numeric]
-    # @return [DateTime]
-    def under_years_dob(years)
-      DateTime.now - (years * DAYS_OF_YEAR)
     end
   end
 end

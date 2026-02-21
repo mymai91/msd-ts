@@ -2,8 +2,7 @@ require "spec_helper"
 
 RSpec.describe Review::People do
   DAYS_OF_YEAR = 365
-  DEFAULT_AGE_YEARS = 15
-  UNDER_16_DOB = DateTime.now - (DEFAULT_AGE_YEARS * DAYS_OF_YEAR)
+  UNDER_16_DOB = DateTime.now - (15 * DAYS_OF_YEAR)
 
   describe "#initialize" do
     it "with name and dob" do

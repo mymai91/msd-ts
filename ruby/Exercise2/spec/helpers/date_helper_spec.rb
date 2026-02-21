@@ -2,6 +2,7 @@ require "spec_helper"
 
 RSpec.describe Helper do
   DAYS_OF_YEAR = 365
+
   let(:helper) { Class.new { include Helper }.new }
 
   describe "#generate_date_based_on_age" do

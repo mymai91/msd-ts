@@ -1,9 +1,11 @@
 require 'date'
+require_relative '../helpers/date_helper'
+
+DEFAULT_AGE_YEARS = 15
 
 module Review
   class People
-    DEFAULT_AGE_YEARS = 15
-    DAYS_OF_YEAR = 365
+    include Helper
    
     attr_reader :name, :dob
 
@@ -18,7 +20,7 @@ module Review
     private
 
     def default_under_16_dob
-      DateTime.now - (DEFAULT_AGE_YEARS * DAYS_OF_YEAR)
+      generate_date_based_on_age(DEFAULT_AGE_YEARS)
     end
   end
 end
