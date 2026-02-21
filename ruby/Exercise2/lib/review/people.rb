@@ -1,3 +1,5 @@
+require 'date'
+
 module Review
   class People
     DEFAULT_AGE_YEARS = 15
