@@ -15,4 +15,11 @@ describe('CardDeck', () => {
     const cardAreaElement = screen.getByTestId('card-area');
     expect(cardAreaElement).toBeInTheDocument();
   })
+
+  it("displays 52 cards in the card area", () => {
+    render(<CardDeck />);
+
+    const cardElements = screen.getAllByTestId('card');
+    expect(cardElements.length).toBe(52);
+  })
 })
