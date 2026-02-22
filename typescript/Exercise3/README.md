@@ -1,3 +1,17 @@
+# Architecture
+
+According to the **constraints**: "At this stage I know I need a concept of a Deck, 
+Cards and the ability to Shuffle them." The app will have 3 main features:
+
+1. View the Deck
+2. View each Card in the Deck  
+3. Shuffle to change the order of Cards
+
+Starting with a **sequence diagram** to understand the app logic flow in detail:
+
+![Sequence Diagram](docs/sequenceDiagram.jpeg)
+
+
 # Setup Testcase
 
 ```javascript
@@ -9,6 +23,8 @@ yarn add -D vitest @testing-library/react @testing-library/jest-dom @testing-lib
 ```javascript
 npx vitest run
 ```
+
+
 
 # React + TypeScript + Vite
 
