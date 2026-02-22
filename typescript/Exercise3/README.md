@@ -1,3 +1,15 @@
+# Setup Testcase
+
+```javascript
+yarn add -D vitest @testing-library/react @testing-library/jest-dom @testing-library/user-event jsdom
+```
+
+# Run Test
+
+```javascript
+npx vitest run
+```
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
