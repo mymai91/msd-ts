@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from '@testing-library/user-event'
 import CardDeck from "./CardDeck";
 
 describe('CardDeck', () => {
@@ -22,4 +23,27 @@ describe('CardDeck', () => {
     const cardElements = screen.getAllByTestId('card');
     expect(cardElements.length).toBe(52);
   })
+
+  it("renders a shuffle button", () => {
+    render(<CardDeck />);
+
+    const shuffleButton = screen.getByRole('button', { name: /shuffle/i });
+    expect(shuffleButton).toBeInTheDocument();
+  })
+
+  it("clicks the shuffle button so card order changes", async () => {
+    render(<CardDeck />);
+
+    const shuffleButton = screen.getByRole('button', { name: /shuffle/i });
+    const cardElements = screen.getAllByTestId('card');
+    const cardOrderBeforeShuffle = cardElements.map(card => card.textContent);
+
+    await userEvent.click(shuffleButton)
+
+    const cardElementsAfterShuffle = screen.getAllByTestId('card');
+    const cardOrderAfterShuffle = cardElementsAfterShuffle.map(card => card.textContent);
+
+    expect(cardOrderBeforeShuffle).not.toEqual(cardOrderAfterShuffle);
+  })
+
 })
