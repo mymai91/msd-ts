@@ -1,5 +1,5 @@
 import { assign, setup } from 'xstate'
-import type { Card } from '../types/type';
+import type { Card, DeckEvent } from '../types/type'
 import _ from 'lodash'
 
 const suits = ['hearts', 'diamonds', 'clubs', 'spades'];
@@ -17,15 +17,17 @@ export const shuffleCards = (cards: Card[]): Card[] => {
 export const deckMachine = setup({
   types: {
     context: {} as {
-      cardList: Card[]
+      cardList: Card[],
+      shuffleCount: number
     },
-    events: {} as { type: 'SHUFFLE' }
+    events: {} as DeckEvent
   }
 }).createMachine({
   id: 'deck',
   initial: 'idle',
   context: {
-    cardList: cardList
+    cardList: cardList,
+    shuffleCount: 0
   },
   states: {
     idle: {
@@ -37,10 +39,11 @@ export const deckMachine = setup({
     },
     shuffling: {
       entry: assign({
-        cardList: ({ context }) => shuffleCards(context.cardList)
+        cardList: ({ context }) => shuffleCards(context.cardList),
+        shuffleCount: ({ context }) => context.shuffleCount + 1
       }),
-      after: {
-        500: 'idle'
+      on: {
+        SHUFFLE_COMPLETE: { target: 'idle' }
       }
     }
   }
