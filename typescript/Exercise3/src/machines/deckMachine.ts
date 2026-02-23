@@ -31,10 +31,16 @@ export const deckMachine = setup({
     idle: {
       on: {
         SHUFFLE: {
-          actions: assign({
-            cardList: ({ context }) => shuffleCards(context.cardList)
-          })
+          target: 'shuffling',
         }
+      }
+    },
+    shuffling: {
+      entry: assign({
+        cardList: ({ context }) => shuffleCards(context.cardList)
+      }),
+      after: {
+        500: 'idle'
       }
     }
   }

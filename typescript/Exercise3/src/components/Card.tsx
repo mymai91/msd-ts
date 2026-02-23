@@ -25,7 +25,7 @@ const Card: React.FC<Props> = ({ suit, rank }) => {
   return (
     <div
       data-testid="card"
-      className="card bg-white rounded-lg p-2 text-sm font-bold w-12 h-16 flex flex-col items-center justify-center shadow">
+      className="card bg-white rounded-sm p-2 text-sm font-bold w-14 h-18 flex flex-col items-center justify-center shadow">
       <span className={`block ${cardColors[suit]}`}>{rank}</span>
       <span data-testid="suit-icon">{suitIcons[suit]}</span>
     </div>
