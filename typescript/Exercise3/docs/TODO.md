@@ -25,7 +25,7 @@
 
 ## Feature 4: CI/CD Pipeline
 
-**As** a developer, **I want to** configure a CI/CD pipeline **so that** tests and builds are triggered automatically on every push.
+**As** a developer, **I want to** configure a CI/CD pipeline **so that** tests and builds are triggered automatically on every Pull Request.
 
-- [ ] Setup GitHub Actions to run tests on every push
+- [ ] Setup GitHub Actions to run tests on every every Pull Request.
 - [ ] Add build step to verify TypeScript compiles
