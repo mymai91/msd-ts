@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from '@testing-library/user-event'
 import CardDeck from "./CardDeck";
 
@@ -46,4 +46,16 @@ describe('CardDeck', () => {
     expect(cardOrderBeforeShuffle).not.toEqual(cardOrderAfterShuffle);
   })
 
+  it("displays the correct shuffle count after clicking shuffle button", async () => {
+    render(<CardDeck />);
+
+    const shuffleButton = screen.getByRole('button', { name: /shuffle/i });
+    const statusText = screen.getByTestId('status-text');
+    expect(statusText).toHaveTextContent('Deck is ready');
+
+    await userEvent.click(shuffleButton);
+    await waitFor(() =>
+      expect(statusText).toHaveTextContent('Deck has been shuffled 1 time')
+    );
+  })
 })
