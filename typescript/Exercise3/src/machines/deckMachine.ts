@@ -1,5 +1,6 @@
-import { setup } from 'xstate'
+import { assign, setup } from 'xstate'
 import type { Card } from '../types/type';
+import _ from 'lodash'
 
 const suits = ['hearts', 'diamonds', 'clubs', 'spades'];
 const ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
@@ -9,11 +10,16 @@ const cardList = suits.flatMap(suit => ranks.map(rank => ({
   rank: rank
 })));
 
+export const shuffleCards = (cards: Card[]): Card[] => {
+  return _.shuffle(cards);
+}
+
 export const deckMachine = setup({
   types: {
     context: {} as {
       cardList: Card[]
     },
+    events: {} as { type: 'SHUFFLE' }
   }
 }).createMachine({
   id: 'deck',
@@ -22,6 +28,14 @@ export const deckMachine = setup({
     cardList: cardList
   },
   states: {
-    idle: {}
+    idle: {
+      on: {
+        SHUFFLE: {
+          actions: assign({
+            cardList: ({ context }) => shuffleCards(context.cardList)
+          })
+        }
+      }
+    }
   }
 })
