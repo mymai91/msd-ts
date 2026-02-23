@@ -12,6 +12,13 @@
             ]
         }
     },
+    "forwardPorts": [5173],
+    "portsAttributes": {
+        "5173": {
+            "label": "Vite Dev Server",
+            "onAutoForward": "notify"
+        }
+    },
     "postCreateCommand": "node --version && npm --version && tsc --version",
     "remoteUser": "node"
 }
