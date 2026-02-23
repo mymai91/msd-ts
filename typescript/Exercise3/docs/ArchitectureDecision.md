@@ -18,6 +18,7 @@ Based on the requirements, I have chosen the following tech stack:
 - React: build interactive UI with component base architecture.
 - Vite: provides a fast development environment.
 - XState: a finite state machine library that separates state logic from UI, making it easier to manage card game rules.
+- Lodash: handle shuffle deck
 
 ## For testing
 
