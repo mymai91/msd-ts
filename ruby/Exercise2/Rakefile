@@ -14,5 +14,5 @@ end
 
 desc "Run Refactor tests"
 task :test do
-  sh "bundle exec rspec ./spec/review/people_spec.rb"
+  sh "bundle exec rspec"
 end
