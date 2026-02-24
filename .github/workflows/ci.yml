@@ -1,15 +1,21 @@
-name: Green Fields Project
+name: Exercise3 - Green Fields Project
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - main
       - develop
+      - 'feature/**'
 
   pull_request:
     branches: 
       - main
       - develop
+
+permissions:
+  contents: read
+  pull-requests: write
 
 # JOBS
 jobs:
@@ -33,8 +39,21 @@ jobs:
       - name: Install dependencies
         run: yarn install
 
-      - name: Run tests
-        run: yarn test
+      - name: Type check
+        working-directory: typescript/Exercise3
+        run: yarn tsc -b
+
+      - name: Run tests with coverage
+        working-directory: typescript/Exercise3
+        run: yarn test:coverage
+      
+      - name: Coverage report
+        # if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Exercise3 - Green Fields Project Frontend Coverage
+          path: typescript/Exercise3/coverage/
       
       - name: Build
         run: yarn build
+
