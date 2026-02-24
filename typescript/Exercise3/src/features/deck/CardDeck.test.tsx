@@ -51,11 +51,12 @@ describe('CardDeck', () => {
 
     const shuffleButton = screen.getByRole('button', { name: /shuffle/i });
     const statusText = screen.getByTestId('status-text');
+
     expect(statusText).toHaveTextContent('Deck is ready');
 
     await userEvent.click(shuffleButton);
     await waitFor(() =>
-      expect(statusText).toHaveTextContent('Deck has been shuffled 1 time')
+      expect(statusText).toHaveTextContent('Deck has been shuffled')
     );
   })
-})
+})  

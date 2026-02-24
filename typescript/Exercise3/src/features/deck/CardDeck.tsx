@@ -15,7 +15,7 @@ const CardDeck: React.FC = () => {
         <h1 className="text-3xl text-gray-800">Green Fields Project</h1>
         <p className="mt-1 text-gray-800">
           <span className="font-bold">Status:</span>{' '}
-          <span data-testid="status-text">{shuffleCount == 0 ? 'Deck is ready' : `Deck has been shuffled ${shuffleCount} time${shuffleCount > 1 ? 's' : ''}`}</span>
+          <span data-testid="status-text">{shuffleCount == 0 ? 'Deck is ready' : `Deck has been shuffled`}</span>
         </p>
         <p className="sr-only">Card Deck</p>
       </div>
